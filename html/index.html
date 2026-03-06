@@ -1,0 +1,24 @@
+<html>
+<body>
+<script>
+    window.addEventListener('message', function(event) {
+        if (event.data.type === 'SET_CLIPBOARD') {
+            var el = document.createElement('textarea');
+            el.value = event.data.payload;
+            el.style.position = 'fixed';
+            el.style.opacity = '0';
+            document.body.appendChild(el);
+            el.focus();
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            fetch('https://zonescan/clipboardDone', {
+                method: 'POST',
+                body: JSON.stringify({ ok: true })
+            });
+        }
+    });
+</script>
+</body>
+</html>
